@@ -124,7 +124,7 @@ section{padding-top:64px}.head{margin-bottom:32px}.stats{padding:16px 0}
 
 /* Udgam logo palette: royal blue #23508f, deep navy #132b52, gold #f2b81c */
 :root{--blue:#23508f;--navy:#132b52;--gold:#f2b81c}
-.y{color:#132b52}.g{color:#fff}
+.btn.y{background:#23508f;color:#fff}.btn.g{background:#f2b81c;color:#132b52}/* primary = logo blue, secondary = logo gold */
 .btn{transition:filter .15s,transform .15s}.btn:hover{filter:brightness(1.08)}.btn:active{transform:translateY(1px)}
 .btn.o:hover{background:#132b52;color:#fff;filter:none}
 .why i,.tag{color:#132b52}
@@ -132,7 +132,7 @@ section{padding-top:64px}.head{margin-bottom:32px}.stats{padding:16px 0}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #23508f;outline-offset:2px}
 .blogs a:hover,.box h5{color:#23508f}
 ::selection{background:#f2b81c;color:#132b52}
-.cta .g{background:#fff;color:#132b52}
+.cta .btn.y:not(.full){background:#fff;color:#132b52}/* blue would vanish on the navy section */
 </style></head>
 
 
