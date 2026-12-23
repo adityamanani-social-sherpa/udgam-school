@@ -108,12 +108,14 @@ section{padding-top:64px}.head{margin-bottom:32px}.stats{padding:16px 0}
  .hero{--inset:clamp(20px,2.8vh,28px)}
  .hero .tag{top:var(--inset);left:var(--inset)}
  .hero .copy{bottom:var(--inset);left:var(--inset);width:min(1000px,calc(100% - 520px))}
- .hero .card{top:var(--inset);right:var(--inset);bottom:var(--inset);height:auto;padding:clamp(20px,3vh,28px);justify-content:space-between;overflow:auto}
- .hero .card h2{font-size:clamp(28px,4.2vh,36px);margin-bottom:0}
- .hero .card label{margin-bottom:0}
+ .hero .card{top:var(--inset);right:var(--inset);bottom:var(--inset);height:auto;padding:clamp(20px,3vh,28px);justify-content:flex-start;overflow:auto}
+ /* fields grouped at the top, button + links pinned to the bottom */
+ .hero .card h2{font-size:clamp(28px,4.2vh,36px);margin-bottom:clamp(14px,2.6vh,24px)}
+ .hero .card label{margin-bottom:clamp(12px,2vh,18px)}
+ .hero .card label.chk{margin-bottom:clamp(16px,2.4vh,24px)}
  .hero .card input:not([type=checkbox]),.hero .card select{height:clamp(42px,5.6vh,48px)}
- .hero .card .full{margin-top:0!important}
- .hero .card .ok{margin-top:0}
+ .hero .card .full{margin-top:auto!important}
+ .hero .card .ok{margin-top:clamp(10px,1.6vh,16px)}
 }
 .chk{display:flex;gap:8px;align-items:flex-start;line-height:1.5}.chk input{flex:none;margin:3px 0 0!important;width:16px;height:16px}
 @media(min-width:1201px) and (max-height:700px){.hero .copy p{display:none}}
