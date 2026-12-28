@@ -79,13 +79,14 @@ main>section:first-child+.pad{padding-top:clamp(18px,2.6vh,28px)}
 /* ----- hero ----- */
 .hero{position:relative;min-height:460px;height:90.91vh;height:90.91svh;color:var(--cream);overflow:hidden}
 .hero .bg,.photo .bg,.video .bg,.fphoto .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero .shade{position:absolute;inset:0;background:linear-gradient(-29deg,rgba(0,0,0,.45) 5%,transparent 20%),linear-gradient(42deg,rgba(0,0,0,.45) 20%,transparent 30%),linear-gradient(180deg,rgba(0,0,0,.45) 8%,transparent 29%),rgba(0,0,0,.2)}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,17,51,.78) 0,rgba(6,17,51,.45) 45%,rgba(6,17,51,.1) 75%),linear-gradient(180deg,rgba(0,0,0,.35),transparent 30%)}
+.hero .bg{object-position:50% 30%}
 .hero .in{position:absolute;left:0;right:0;bottom:clamp(24px,5vh,48px);max-width:1512px;margin:0 auto;padding:0 clamp(20px,3.6vw,55px);
   display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
 .hero .copy{max-width:720px}
 @media(min-width:1024px){.hero .copy{max-width:min(880px,calc(100% - 480px))}}
 .hero .eyebrow{font-size:20px;color:var(--cream);opacity:.85;text-transform:none}
-.hero .eyebrow a:hover{text-decoration:underline}
+.hero .eyebrow a{white-space:nowrap}.hero .eyebrow a:hover{text-decoration:underline}
 .hero h1{font:500 clamp(40px,min(5.2vw,8.4vh),80px)/1.1 var(--sans);margin-top:8px}
 .hero .lead{font-size:16px;opacity:.9;margin-top:16px;max-width:600px}
 .hero .btns{margin-top:clamp(18px,3.2vh,28px)}
@@ -311,13 +312,15 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   .fcols{grid-template-columns:repeat(3,1fr)}.visit{grid-column:1/-1;justify-self:start}
 }
 @media(max-width:1023px){
-  /* tablet + phone: photo holds only the headline block; the form sits below on cream, in its own space */
-  .hero{height:auto;min-height:0;background:var(--cream)}
-  .hero .bg,.hero .shade{height:var(--copyH,620px);bottom:auto}
-  .hero .shade{background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.25) 30%,rgba(0,0,0,.55) 100%)}
-  .hero .in{position:relative;flex-direction:column;align-items:stretch;gap:0;padding:0;bottom:auto}
-  .hero .copy{max-width:none;padding:128px var(--pad) 40px}
-  .hero .card{width:auto;max-width:640px;margin:32px var(--pad) 40px}
+  .hero{height:auto;min-height:0;background:var(--ink)}
+  .hero .bg,.hero .shade{height:min(100%,680px);bottom:auto}
+  .hero .bg,.hero .shade{-webkit-mask-image:linear-gradient(#000 65%,transparent);mask-image:linear-gradient(#000 65%,transparent)}
+  .hero .shade{background:linear-gradient(180deg,rgba(6,17,51,.5),rgba(6,17,51,.75))}
+  .hero .in{position:relative;flex-direction:column;align-items:stretch;gap:32px;padding:150px var(--pad) 32px;bottom:auto}
+  .hero .copy{max-width:none}
+  .hero .lead{max-width:620px;text-wrap:balance}
+  .hero .card{width:100%;max-width:none;margin:0}
+  .hero .card h2{max-width:none;padding-right:60px;font-size:24px;text-wrap:pretty}
 }
 /* desktop: whole banner = one screen; tighten on short or narrow laptops so the form always fits under the navbar */
 @media(min-width:1024px) and (max-width:1180px){.hero .card{width:400px}.hero .in{gap:28px}}
@@ -339,18 +342,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   .shead{flex-direction:column;align-items:flex-start;margin-bottom:28px}
   .shead h2,.path h2,.cl h2{font-size:28px}
 
-  .hero .copy{padding:112px var(--pad) 36px}
-  .hero .eyebrow{font-size:14px;line-height:1.4;opacity:.9}
-  .hero h1{font-size:34px;line-height:1.15;margin-top:12px}
-  .hero .lead{font-size:15px;line-height:1.55;margin-top:14px;opacity:.88}
-  .hero .btns{flex-direction:column;align-items:stretch;gap:10px;margin-top:24px}
-  .hero .btns .btn{width:100%;padding:12px 16px 13px;font-size:16px}
-  .hero .card{margin:28px var(--pad) 32px;padding:28px 22px 22px}
-  .hero .card .corner{width:44px;height:44px}
-  .hero .card h2{font-size:26px;margin-bottom:22px;max-width:260px}
-  .ycard label{margin-bottom:16px}
-  .hero .card .chk{margin:4px 0 20px}
-  .hero .card .ok{margin-top:14px}
+  .hero .in{padding-top:110px}
+  .hero .eyebrow{font-size:16px}
+  .hero h1{font-size:36px}
+  .hero .btns{flex-direction:column;align-items:stretch;gap:12px}
+  .hero .btns .btn{width:100%;text-align:center}
   .stats{grid-template-columns:1fr;gap:12px}
   .stat{padding:20px;min-height:0}.stat b{font-size:34px}.stat span{font-size:18px}
   .life{display:flex;overflow-x:auto;gap:16px;margin-right:calc(-1*var(--pad))}
@@ -540,7 +536,6 @@ const fitAr=()=>document.querySelectorAll('.ar').forEach(a=>{const sl=a.closest(
 const h=document.getElementById('nav'),m=h.querySelector('.menu'),setMenu=o=>{h.classList.toggle('open',o);m.setAttribute('aria-expanded',o)};
 m.onclick=()=>setMenu(!h.classList.contains('open'));h.querySelectorAll('nav a').forEach(a=>a.onclick=()=>setMenu(false));
 addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
-const hero=document.querySelector('.hero'),cp=hero.querySelector('.copy'),setCopyH=()=>hero.style.setProperty('--copyH',(cp.offsetTop+cp.offsetHeight)+'px');addEventListener('resize',setCopyH);addEventListener('load',setCopyH);setCopyH();document.fonts&&document.fonts.ready.then(setCopyH);
 const onScroll=()=>h.classList.toggle('stuck',scrollY>40);addEventListener('scroll',onScroll,{passive:true});onScroll();
 document.querySelectorAll('.acc details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('.acc details').forEach(o=>{if(o!==d)o.open=false})}));
 </script>
