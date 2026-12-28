@@ -25,7 +25,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 h1,h2,h3,h4{font-weight:400}
 .wrap{max-width:1512px;margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
 .pad{padding-top:56px;padding-bottom:56px}
-main>section:first-child+.pad{padding-top:56px}
+main>section:first-child+.pad{padding-top:clamp(18px,2.6vh,28px)}
 .eyebrow{font:500 16px/1.2 var(--serif);color:var(--ink2);text-transform:capitalize}
 .lucide{width:22px;height:22px;flex:none}
 .waic{width:20px;height:20px;flex:none}
@@ -77,7 +77,7 @@ main>section:first-child+.pad{padding-top:56px}
 .nav.open .menu span:nth-child(1){transform:translateY(7px) rotate(45deg)}.nav.open .menu span:nth-child(2){opacity:0}.nav.open .menu span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 
 /* ----- hero ----- */
-.hero{position:relative;min-height:460px;height:80vh;height:80svh;color:var(--cream);overflow:hidden}
+.hero{position:relative;min-height:460px;height:90.91vh;height:90.91svh;color:var(--cream);overflow:hidden}
 .hero .bg,.photo .bg,.video .bg,.fphoto .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero .shade{position:absolute;inset:0;background:linear-gradient(-29deg,rgba(0,0,0,.45) 5%,transparent 20%),linear-gradient(42deg,rgba(0,0,0,.45) 20%,transparent 30%),linear-gradient(180deg,rgba(0,0,0,.45) 8%,transparent 29%),rgba(0,0,0,.2)}
 .hero .in{position:absolute;left:0;right:0;bottom:clamp(24px,5vh,48px);max-width:1512px;margin:0 auto;padding:0 clamp(20px,3.6vw,55px);
