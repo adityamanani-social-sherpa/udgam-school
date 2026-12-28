@@ -77,12 +77,13 @@ main>section:first-child+.pad{padding-top:112px}
 .nav.open .menu span:nth-child(1){transform:translateY(7px) rotate(45deg)}.nav.open .menu span:nth-child(2){opacity:0}.nav.open .menu span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 
 /* ----- hero ----- */
-.hero{position:relative;min-height:640px;height:100vh;height:100svh;max-height:1000px;color:var(--cream);overflow:hidden}
+.hero{position:relative;min-height:560px;height:100vh;height:100svh;color:var(--cream);overflow:hidden}
 .hero .bg,.photo .bg,.video .bg,.fphoto .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero .shade{position:absolute;inset:0;background:linear-gradient(-29deg,rgba(0,0,0,.45) 5%,transparent 20%),linear-gradient(42deg,rgba(0,0,0,.45) 20%,transparent 30%),linear-gradient(180deg,rgba(0,0,0,.45) 8%,transparent 29%),rgba(0,0,0,.2)}
 .hero .in{position:absolute;left:0;right:0;bottom:clamp(24px,5vh,48px);max-width:1512px;margin:0 auto;padding:0 clamp(20px,3.6vw,55px);
   display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
 .hero .copy{max-width:720px}
+@media(min-width:1024px){.hero .copy{max-width:min(880px,calc(100% - 480px))}}
 .hero .eyebrow{font-size:20px;color:var(--cream);opacity:.85;text-transform:none}
 .hero .eyebrow a:hover{text-decoration:underline}
 .hero h1{font:500 clamp(40px,min(5.2vw,8.4vh),80px)/1.1 var(--sans);margin-top:8px}
@@ -301,11 +302,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   .nav nav{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;flex-direction:column;gap:0;background:#fff;border-radius:8px;padding:8px;box-shadow:0 12px 32px rgba(6,17,51,.16)}
   .nav.open nav{display:flex}
   .nav nav a{padding:12px;font-size:16px;opacity:1;border-radius:6px}.nav nav a:hover{background:var(--cream)}
-  .hero{height:auto;max-height:none;min-height:0;background:var(--ink)}
-  .hero .bg,.hero .shade{height:min(100%,680px);bottom:auto}
-  .hero .bg,.hero .shade{-webkit-mask-image:linear-gradient(#000 65%,transparent);mask-image:linear-gradient(#000 65%,transparent)}
-  .hero .in{position:relative;flex-direction:column;align-items:stretch;padding-top:150px;padding-bottom:32px;bottom:auto}
-  .hero .card{width:100%;max-width:560px;max-height:none}
   .life,.care{grid-template-columns:1fr 1fr}
   .news{grid-template-columns:1fr 1fr}
   .faq{grid-template-columns:1fr}
@@ -313,6 +309,16 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   .cta .in{grid-template-columns:1fr}
   .fcols{grid-template-columns:repeat(3,1fr)}.visit{grid-column:1/-1;justify-self:start}
 }
+@media(max-width:1023px){
+  .hero{height:auto;min-height:0;background:var(--ink)}
+  .hero .bg,.hero .shade{height:min(100%,680px);bottom:auto}
+  .hero .bg,.hero .shade{-webkit-mask-image:linear-gradient(#000 65%,transparent);mask-image:linear-gradient(#000 65%,transparent)}
+  .hero .in{position:relative;flex-direction:column;align-items:stretch;padding-top:150px;padding-bottom:32px;bottom:auto}
+  .hero .card{width:100%;max-width:560px}
+}
+/* desktop: whole banner = one screen; tighten on short or narrow laptops so the form always fits under the navbar */
+@media(min-width:1024px) and (max-width:1180px){.hero .card{width:400px}.hero .in{gap:28px}}
+@media(min-width:1024px) and (max-height:700px){.hero .lead{display:none}.hero .card h2{max-width:none}}
 @media(max-width:760px){
   html{scroll-padding-top:90px}
   .nav{top:12px;gap:8px}.nav .circ{display:none}.nav .logo{width:150px;height:52px}.nav .logo img{width:132px}
