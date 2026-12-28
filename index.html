@@ -230,7 +230,7 @@ main>section:first-child+.pad{padding-top:clamp(18px,2.6vh,28px)}
 .tcard td:first-child{font-weight:500}
 .tcard .note{font-size:14px;color:var(--ink2);padding:20px 24px 0}
 .tcard .btns{padding:16px 24px 24px}
-.trans{border-top:8px solid var(--y3);padding:32px 28px;display:flex;flex-direction:column;gap:12px}
+.trans{border-top:0;border-bottom:8px solid var(--y3);padding:32px 28px;display:flex;flex-direction:column;gap:12px}
 .trans h3{font:400 30px/1.2 var(--sans)}
 .trans .eyebrow{display:none}
 .trans p:not(.eyebrow){font-size:16px;color:var(--ink2)}
@@ -361,7 +361,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   .quotes{grid-template-columns:1fr}.q{min-height:0}.q p{font-size:19px}
   .rating{flex-wrap:wrap;justify-content:center;border-radius:16px}
   .portal{grid-template-columns:1fr;padding:24px}.portal .btns{justify-content:flex-start}
-  .tcard{overflow-x:auto}.tcard table{min-width:560px}
+  .tcard th{padding:12px 10px;font-size:12px}.tcard td{padding:12px 10px;font-size:13px}.tcard td:first-child{white-space:nowrap}
+  .tcard .note{padding:16px 16px 0}.tcard .btns{padding:14px 16px 18px}
   .cta{padding:48px 0}
   .lform label{grid-template-columns:1fr;gap:6px}
   .cpill .tx{font-size:14px}
@@ -370,6 +371,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   .fcols{grid-template-columns:1fr 1fr;padding-top:100px}
   .legal{flex-direction:column;align-items:flex-start}.soc{margin-left:0}
 }
+@media(max-width:380px){.tcard th,.tcard td{padding:10px 7px}.tcard td{font-size:12.5px}.tcard td:first-child{white-space:normal}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style></head>
 <body>
