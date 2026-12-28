@@ -143,6 +143,7 @@ main>section:first-child+.pad{padding-top:clamp(18px,2.6vh,28px)}
 .ecard img{width:100%;height:340px;object-fit:cover}
 .ecard figcaption{background:var(--yellow);padding:8px;font-size:14px}
 .band .btns{margin-top:28px}
+.gfoot{justify-content:space-between}.ar-m{display:none!important}
 
 /* ----- care cards (facilities / safety / activities) ----- */
 .care{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding-top:8px}
@@ -346,7 +347,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   .photo{padding:48px var(--pad);min-height:0}
   .path{padding:24px 20px 28px}.boxes{grid-template-columns:1fr}
   .ecard{flex:0 0 80%}.ecard img{height:300px}
-  .band .shead{flex-direction:row;align-items:flex-end}.ar{gap:12px}.ar button{width:40px;height:40px}
+  .band .shead .ar{display:none!important}.ar-m{display:flex!important;gap:12px}.ar button{width:44px;height:44px}.band .btns{margin-top:20px}
   .care{grid-template-columns:1fr;gap:28px}.ccard{padding:64px 24px 28px}
   .news{grid-template-columns:1fr}
   .vbtns .btn{flex:1 1 100%}
@@ -424,7 +425,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   <div class="wrap">
     <div class="shead"><div><p class="eyebrow">Campus life</p><h2>A safe campus and a full school life</h2></div><div class="ar"><button aria-label="Previous"><i data-lucide="arrow-left" class=""></i></button><button aria-label="Next"><i data-lucide="arrow-right" class=""></i></button></div></div>
     <div class="events slider"><figure class="ecard"><img src="/images/campus-1.dfe9ef57.webp" width="324" height="350" loading="lazy" decoding="async" alt=""><figcaption>Innozania</figcaption></figure><figure class="ecard"><img src="/images/technology.ceeb7fd5.webp" width="832" height="898" loading="lazy" decoding="async" alt="Senior KG children using computers in the computer lab"><figcaption>Technology with a purpose</figcaption></figure><figure class="ecard"><img src="/images/nutrition.52d68331.webp" width="832" height="898" loading="lazy" decoding="async" alt="Teacher serving a healthy meal to KG children"><figcaption>Nutrition</figcaption></figure></div>
-    <div class="btns"><a class="lnk" href="https://www.udgamschool.com/media-gallery/" target="_blank" rel="noopener"><span>Explore campus life</span><i data-lucide="arrow-up-right" class=""></i></a></div>
+    <div class="btns gfoot"><a class="lnk" href="https://www.udgamschool.com/media-gallery/" target="_blank" rel="noopener"><span>Explore campus life</span><i data-lucide="arrow-up-right" class=""></i></a><div class="ar ar-m"><button aria-label="Previous"><i data-lucide="arrow-left" class=""></i></button><button aria-label="Next"><i data-lucide="arrow-right" class=""></i></button></div></div>
   </div>
 </section>
 <section class="wrap pad" id="care">
