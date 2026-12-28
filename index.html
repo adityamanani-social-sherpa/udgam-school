@@ -311,11 +311,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   .fcols{grid-template-columns:repeat(3,1fr)}.visit{grid-column:1/-1;justify-self:start}
 }
 @media(max-width:1023px){
-  .hero{height:auto;min-height:0;background:var(--ink)}
-  .hero .bg,.hero .shade{height:min(100%,680px);bottom:auto}
-  .hero .bg,.hero .shade{-webkit-mask-image:linear-gradient(#000 65%,transparent);mask-image:linear-gradient(#000 65%,transparent)}
-  .hero .in{position:relative;flex-direction:column;align-items:stretch;padding-top:150px;padding-bottom:32px;bottom:auto}
-  .hero .card{width:100%;max-width:560px}
+  /* tablet + phone: photo holds only the headline block; the form sits below on cream, in its own space */
+  .hero{height:auto;min-height:0;background:var(--cream)}
+  .hero .bg,.hero .shade{height:var(--copyH,620px);bottom:auto}
+  .hero .shade{background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.25) 30%,rgba(0,0,0,.55) 100%)}
+  .hero .in{position:relative;flex-direction:column;align-items:stretch;gap:0;padding:0;bottom:auto}
+  .hero .copy{max-width:none;padding:128px var(--pad) 40px}
+  .hero .card{width:auto;max-width:640px;margin:32px var(--pad) 40px}
 }
 /* desktop: whole banner = one screen; tighten on short or narrow laptops so the form always fits under the navbar */
 @media(min-width:1024px) and (max-width:1180px){.hero .card{width:400px}.hero .in{gap:28px}}
@@ -336,10 +338,19 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   .pad{padding-top:40px;padding-bottom:40px}main>section:first-child+.pad{padding-top:64px}
   .shead{flex-direction:column;align-items:flex-start;margin-bottom:28px}
   .shead h2,.path h2,.cl h2{font-size:28px}
-  .hero .in{padding-top:110px}
-  .hero .eyebrow{font-size:16px}
-  .hero h1{font-size:36px}
-  .hero .btns .btn{flex:1 1 auto}
+
+  .hero .copy{padding:112px var(--pad) 36px}
+  .hero .eyebrow{font-size:14px;line-height:1.4;opacity:.9}
+  .hero h1{font-size:34px;line-height:1.15;margin-top:12px}
+  .hero .lead{font-size:15px;line-height:1.55;margin-top:14px;opacity:.88}
+  .hero .btns{flex-direction:column;align-items:stretch;gap:10px;margin-top:24px}
+  .hero .btns .btn{width:100%;padding:12px 16px 13px;font-size:16px}
+  .hero .card{margin:28px var(--pad) 32px;padding:28px 22px 22px}
+  .hero .card .corner{width:44px;height:44px}
+  .hero .card h2{font-size:26px;margin-bottom:22px;max-width:260px}
+  .ycard label{margin-bottom:16px}
+  .hero .card .chk{margin:4px 0 20px}
+  .hero .card .ok{margin-top:14px}
   .stats{grid-template-columns:1fr;gap:12px}
   .stat{padding:20px;min-height:0}.stat b{font-size:34px}.stat span{font-size:18px}
   .life{display:flex;overflow-x:auto;gap:16px;margin-right:calc(-1*var(--pad))}
@@ -529,6 +540,7 @@ const fitAr=()=>document.querySelectorAll('.ar').forEach(a=>{const sl=a.closest(
 const h=document.getElementById('nav'),m=h.querySelector('.menu'),setMenu=o=>{h.classList.toggle('open',o);m.setAttribute('aria-expanded',o)};
 m.onclick=()=>setMenu(!h.classList.contains('open'));h.querySelectorAll('nav a').forEach(a=>a.onclick=()=>setMenu(false));
 addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+const hero=document.querySelector('.hero'),cp=hero.querySelector('.copy'),setCopyH=()=>hero.style.setProperty('--copyH',(cp.offsetTop+cp.offsetHeight)+'px');addEventListener('resize',setCopyH);addEventListener('load',setCopyH);setCopyH();document.fonts&&document.fonts.ready.then(setCopyH);
 const onScroll=()=>h.classList.toggle('stuck',scrollY>40);addEventListener('scroll',onScroll,{passive:true});onScroll();
 document.querySelectorAll('.acc details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('.acc details').forEach(o=>{if(o!==d)o.open=false})}));
 </script>
