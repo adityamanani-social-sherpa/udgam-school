@@ -25,7 +25,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 h1,h2,h3,h4{font-weight:400}
 .wrap{max-width:1512px;margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
 .pad{padding-top:56px;padding-bottom:56px}
-main>section:first-child+.pad{padding-top:112px}
+main>section:first-child+.pad{padding-top:56px}
 .eyebrow{font:500 16px/1.2 var(--serif);color:var(--ink2);text-transform:capitalize}
 .lucide{width:22px;height:22px;flex:none}
 .waic{width:20px;height:20px;flex:none}
@@ -77,7 +77,7 @@ main>section:first-child+.pad{padding-top:112px}
 .nav.open .menu span:nth-child(1){transform:translateY(7px) rotate(45deg)}.nav.open .menu span:nth-child(2){opacity:0}.nav.open .menu span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 
 /* ----- hero ----- */
-.hero{position:relative;min-height:560px;height:100vh;height:100svh;color:var(--cream);overflow:hidden}
+.hero{position:relative;min-height:460px;height:80vh;height:80svh;color:var(--cream);overflow:hidden}
 .hero .bg,.photo .bg,.video .bg,.fphoto .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero .shade{position:absolute;inset:0;background:linear-gradient(-29deg,rgba(0,0,0,.45) 5%,transparent 20%),linear-gradient(42deg,rgba(0,0,0,.45) 20%,transparent 30%),linear-gradient(180deg,rgba(0,0,0,.45) 8%,transparent 29%),rgba(0,0,0,.2)}
 .hero .in{position:absolute;left:0;right:0;bottom:clamp(24px,5vh,48px);max-width:1512px;margin:0 auto;padding:0 clamp(20px,3.6vw,55px);
@@ -319,6 +319,15 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 /* desktop: whole banner = one screen; tighten on short or narrow laptops so the form always fits under the navbar */
 @media(min-width:1024px) and (max-width:1180px){.hero .card{width:400px}.hero .in{gap:28px}}
 @media(min-width:1024px) and (max-height:700px){.hero .lead{display:none}.hero .card h2{max-width:none}}
+
+/* desktop: compact hero form (name + mobile side by side) so the 80%-height banner always fits under the navbar */
+@media(min-width:1024px){
+  .hero .card{display:grid;grid-template-columns:1fr 1fr;column-gap:14px;width:520px;align-content:start}
+  .hero .card>h2,.hero .card>.chk,.hero .card>.full,.hero .card>.ok,.hero .card>label:nth-of-type(3){grid-column:1/-1}
+  .hero .card h2{max-width:none;font-size:clamp(22px,3.2vh,28px)}
+  .hero .card .corner{width:56px;height:56px}
+}
+@media(min-width:1024px) and (max-width:1180px){.hero .card{width:440px}}
 @media(max-width:760px){
   html{scroll-padding-top:90px}
   .nav{top:12px;gap:8px}.nav .circ{display:none}.nav .logo{width:150px;height:52px}.nav .logo img{width:132px}
