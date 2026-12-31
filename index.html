@@ -304,6 +304,41 @@ form button.sent,form button.sent:disabled{background:#1d8a4e;color:#fff;box-sha
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .cta a:focus-visible,.cta button:focus-visible{outline-color:var(--yellow)}
 
+
+/* ----- form validation ----- */
+.field-error{display:flex;gap:6px;align-items:flex-start;font:500 12.5px/1.35 var(--sans);color:#B42318;margin-top:6px}
+.field-error::before{content:"!";flex:none;width:15px;height:15px;border-radius:50%;background:#B42318;color:#fff;font:700 10px/15px var(--sans);text-align:center;margin-top:1px}
+label.invalid input:not([type=checkbox]),label.invalid select,label.invalid textarea{border-color:#D92D20!important;box-shadow:0 0 0 3px rgba(217,45,32,.14)}
+label.chk.invalid{flex-wrap:wrap}label.chk .field-error{flex-basis:100%;margin-top:2px}
+.lform .field-error{color:#FFD7D2;grid-column:2}
+.lform .field-error::before{background:#FFD7D2;color:var(--blue)}
+.lform label.invalid input:not([type=checkbox]),.lform label.invalid select,.lform label.invalid textarea{border-top-color:#FF9B8F!important;box-shadow:none;background-color:rgba(255,155,143,.08)}
+.lform label.chk .field-error{grid-column:auto}
+/* ----- sending + thank-you ----- */
+.spin{width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+form.card{position:relative}
+form.done>*:not(.thanks):not(.corner){display:none!important}
+.thanks{position:relative;grid-column:1/-1;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:32px 28px;animation:tkIn .35s ease both;outline:none}
+.thanks.out{animation:tkOut .25s ease both}
+.hero .thanks{background:var(--yellow);color:var(--ink)}
+.lform .thanks{background:transparent;color:var(--cream)}
+.tk-ic{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#1d8a4e;box-shadow:0 0 0 8px rgba(255,255,255,.35);margin-bottom:8px}
+.lform .tk-ic{background:var(--yellow);color:var(--ink);box-shadow:0 0 0 8px rgba(253,201,41,.2)}
+.tk-ic svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.tk-ic path{stroke-dasharray:24;stroke-dashoffset:24;animation:draw .5s .25s ease forwards}
+.thanks h3{font:400 28px/1.2 var(--sans)}
+.thanks p{font-size:15px;max-width:340px;opacity:.85}
+.thanks .tk-sub{font-size:13.5px;opacity:.75}
+.thanks .tk-sub a{text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.thanks .tk-again{margin-top:10px}
+@keyframes tkIn{from{opacity:0;transform:scale(.97)}}@keyframes tkOut{to{opacity:0;transform:scale(.98)}}
+.form-note.bad{display:flex;gap:8px;background:#FDECEC;color:#8A1C1C;border-radius:8px;padding:10px 12px;font-size:13px;margin-top:12px}
+.lform .form-note.bad{background:rgba(255,215,210,.14);color:#FFD7D2}
+/* browser-saved data must not repaint the fields */
+.ycard input:-webkit-autofill,.ycard input:-webkit-autofill:hover,.ycard input:-webkit-autofill:focus{-webkit-text-fill-color:var(--ink);box-shadow:0 0 0 40px #fff inset;transition:background-color 9999s}
+.lform input:-webkit-autofill,.lform input:-webkit-autofill:hover,.lform input:-webkit-autofill:focus{-webkit-text-fill-color:var(--cream);box-shadow:0 0 0 40px var(--blue) inset;transition:background-color 9999s}
+input[readonly]{cursor:text}
 /* ===== responsive ===== */
 @media(max-width:1280px){.nav nav{gap:8px}.nav nav a{font-size:15px}}
 @media(max-width:1180px){
@@ -379,7 +414,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   .tcard th{padding:12px 10px;font-size:12px}.tcard td{padding:12px 10px;font-size:13px}.tcard td:first-child{white-space:nowrap}
   .tcard .note{padding:16px 16px 0}.tcard .btns{padding:14px 16px 18px}
   .cta{padding:48px 0}
-  .lform label{grid-template-columns:1fr;gap:6px}
+  .lform label{grid-template-columns:1fr;gap:6px}.lform .field-error{grid-column:1}
   .cpill .tx{font-size:14px}
   .fphoto{height:240px}.sq{width:44px;height:44px}.s2{right:44px;bottom:44px}.s3{bottom:88px}.s4{right:88px}
   .ftab{width:220px}.flogo img{width:184px}
@@ -558,72 +593,177 @@ const onScroll=()=>h.classList.toggle('stuck',scrollY>40);addEventListener('scro
 document.querySelectorAll('.acc details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('.acc details').forEach(o=>{if(o!==d)o.open=false})}));
 </script>
 <script>(() => {
-  // Google Sheet connection: paste the new Apps Script web app URL (ends in /exec) between the quotes.
+  // Google Sheet connection: Apps Script web app URL (ends in /exec).
   const SHEET_URL = 'https://script.google.com/macros/s/AKfycbxe-5pWDtS5sEFHsP7UENQhnUpKYfzZ6UVsbgFOmdHJ2rLZJo5i6UOfg4qvNwE6N_Ca/exec';
   // label words -> column names in the sheet (each form goes to its own tab, chosen by "Form")
   const KEYS = [['parent','Parent name'],['mobile','Mobile number'],['email','Email'],['child’s name','Child name'],['grade','Grade'],['shift','Shift'],['message','Message'],['comments','Comments'],['hear','Heard from']];
 
+  const forms = [...document.querySelectorAll('form.card')];
+  const fieldOf = label => label.querySelector('input,select,textarea');
+  const keyOf = label => {
+    const text = (label.firstChild && label.firstChild.textContent || '').toLowerCase();
+    const k = KEYS.find(k => text.includes(k[0]));
+    return k ? k[1] : (fieldOf(label)?.type === 'checkbox' ? 'Consent' : '');
+  };
+
+  // ---------- setup: our own validation, no Chrome autofill pop-up ----------
+  let uid = 0;
+  forms.forEach(form => {
+    form.noValidate = true;
+    form.setAttribute('autocomplete', 'off');
+    form.querySelectorAll('label').forEach(label => {
+      const f = fieldOf(label);
+      if (!f) return;
+      label.dataset.key = keyOf(label);
+      if (f.type !== 'checkbox') {
+        // Chrome ignores autocomplete="off" on contact fields, so give each field an
+        // unknown autocomplete token and a neutral name, and keep it read-only until focused.
+        f.setAttribute('autocomplete', 'udgam-' + (++uid));
+        f.setAttribute('name', 'f' + uid + '-' + Math.random().toString(36).slice(2, 7));
+        f.setAttribute('aria-autocomplete', 'none');
+        // desktop Chrome decides on its suggestion box when a field is focused: keep the field
+        // read-only for that moment only (not on touch screens, where it can delay the keyboard)
+        if (f.tagName !== 'SELECT' && matchMedia('(hover:hover) and (pointer:fine)').matches) {
+          f.readOnly = true;
+          f.addEventListener('focus', () => setTimeout(() => { f.readOnly = false; }, 0), { once: true });
+        }
+      }
+      if (label.dataset.key === 'Mobile number') {
+        f.setAttribute('inputmode', 'numeric');
+        f.setAttribute('maxlength', '10');
+        f.addEventListener('input', () => {
+          const digits = f.value.replace(/\D/g, '').slice(0, 10);
+          if (f.value !== digits) f.value = digits;
+        });
+      }
+      if (label.dataset.key === 'Email') f.setAttribute('inputmode', 'email');
+      const live = () => { if (label.classList.contains('invalid')) check(label); };
+      f.addEventListener('input', live);
+      f.addEventListener('change', () => check(label, f.type === 'checkbox' || f.tagName === 'SELECT'));
+      if (f.type !== 'checkbox' && f.tagName !== 'SELECT') f.addEventListener('blur', () => { if (f.value.trim()) check(label); });
+    });
+  });
+
+  // ---------- rules ----------
+  const NAME = /^[A-Za-z\u0900-\u0D7F][A-Za-z\u0900-\u0D7F .'-]*$/;
+  const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  function problem(label) {
+    const f = fieldOf(label), v = f.value.trim(), key = label.dataset.key;
+    if (f.type === 'checkbox') return f.checked ? '' : 'Please tick this box so we can contact you.';
+    if (key === 'Mobile number') {
+      if (!v) return 'Please enter your mobile number.';
+      if (!/^\d{10}$/.test(v)) return 'Mobile number must be exactly 10 digits.';
+      if (!/^[6-9]/.test(v)) return 'Please enter a valid mobile number (it should start with 6, 7, 8 or 9).';
+      return '';
+    }
+    if (key === 'Email') {
+      if (!v) return '';
+      if (!v.includes('@')) return 'Email must include @ (for example, name@example.com).';
+      return EMAIL.test(v) ? '' : 'Please enter a full email address, for example name@example.com.';
+    }
+    if (key === 'Parent name' || key === 'Child name') {
+      if (!v) return key === 'Parent name' ? 'Please enter the parent’s name.' : 'Please enter your child’s name.';
+      if (v.length < 2) return 'Name should have at least 2 letters.';
+      return NAME.test(v) ? '' : 'Please use letters only.';
+    }
+    if (f.required && !v) return f.tagName === 'SELECT' ? 'Please choose an option.' : 'This field is required.';
+    return '';
+  }
+  function check(label, force) {
+    const f = fieldOf(label), msg = problem(label);
+    let err = label.querySelector('.field-error');
+    if (msg && (force !== false)) {
+      if (!err) { err = document.createElement('span'); err.className = 'field-error'; err.id = 'err-' + (++uid); label.appendChild(err); }
+      err.textContent = msg;
+      label.classList.add('invalid');
+      f.setAttribute('aria-invalid', 'true');
+      f.setAttribute('aria-describedby', err.id);
+    } else if (!msg) {
+      err?.remove();
+      label.classList.remove('invalid');
+      f.removeAttribute('aria-invalid');
+      f.removeAttribute('aria-describedby');
+    }
+    return !msg;
+  }
+
+  // ---------- thank-you panel ----------
+  function showThanks(form, name) {
+    const panel = document.createElement('div');
+    panel.className = 'thanks';
+    panel.setAttribute('role', 'status');
+    panel.setAttribute('tabindex', '-1');
+    const first = (name || '').split(' ')[0];
+    panel.innerHTML =
+      '<span class="tk-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>' +
+      '<h3></h3><p>We have received your request. Our admissions team will contact you soon.</p>' +
+      '<p class="tk-sub">Need us sooner? Call <a href="tel:07971012345">079-71012345</a></p>' +
+      '<button type="button" class="btn primary tk-again">Send another request</button>';
+    panel.querySelector('h3').textContent = first ? 'Thank you, ' + first + '!' : 'Thank you!';
+    panel.querySelector('.tk-again').addEventListener('click', () => {
+      panel.classList.add('out');
+      setTimeout(() => { panel.remove(); form.classList.remove('done'); }, 250);
+      fieldOf(form.querySelector('label')).focus();
+    });
+    panel.style.minHeight = Math.min(form.offsetHeight, 420) + 'px';
+    form.appendChild(panel);
+    form.classList.add('done');
+    panel.focus({ preventScroll: true });
+    const r = panel.getBoundingClientRect();
+    if (r.top < 90 || r.bottom > innerHeight) panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  // ---------- submit ----------
   window.addEventListener('submit', async e => {
     e.preventDefault();
     e.stopImmediatePropagation();
     const form = e.target;
     const button = form.querySelector('button.full');
     if (button.disabled) return;
+    form.querySelector('.form-note')?.remove();
+
+    const labels = [...form.querySelectorAll('label')].filter(fieldOf);
+    const bad = labels.filter(l => !check(l));
+    if (bad.length) { fieldOf(bad[0]).focus(); return; }
 
     const data = new URLSearchParams();
     data.set('Form', form.closest('.hero') ? 'Talk to admissions' : 'Request a call back');
-    form.querySelectorAll('label').forEach(label => {
-      const field = label.querySelector('input,select,textarea');
-      if (!field) return;
-      if (field.type === 'checkbox') return data.set('Consent', field.checked ? 'Yes' : 'No');
-      const text = label.firstChild.textContent.toLowerCase();
-      const match = KEYS.find(k => text.includes(k[0]));
-      if (!match) return;
-      let value = field.value.trim();
-      // keep phone numbers as text in the sheet (stops a leading 0 being dropped)
-      if (match[1] === 'Mobile number' && /^\d/.test(value)) value = "'" + value;
-      data.set(match[1], value);
+    labels.forEach(label => {
+      const f = fieldOf(label), key = label.dataset.key;
+      if (!key) return;
+      if (f.type === 'checkbox') return data.set('Consent', f.checked ? 'Yes' : 'No');
+      let value = f.value.trim();
+      if (key === 'Mobile number') value = "'" + value;   // keep as text in the sheet
+      data.set(key, value);
     });
 
-    const original = button.innerHTML;
-    form.querySelector('.form-note')?.remove();
     const note = (type, text) => {
       const p = document.createElement('p');
       p.className = 'form-note ' + type;
-      p.setAttribute('role', 'status');
+      p.setAttribute('role', 'alert');
       p.textContent = text;
       button.after(p);
-      return p;
     };
+    if (!SHEET_URL) return note('bad', 'Online enquiries are being set up. Please call 079-71012345 or message us on WhatsApp.');
 
-    if (!SHEET_URL) {
-      note('bad', 'Online enquiries are being set up. Please call 079-71012345 or message us on WhatsApp.');
-      return;
-    }
-
+    const original = button.innerHTML;
     button.disabled = true;
     button.classList.add('sending');
-    button.textContent = 'Sending…';
-
+    button.innerHTML = '<span class="spin" aria-hidden="true"></span><span>Sending…</span>';
     try {
       const res = await fetch(SHEET_URL, { method: 'POST', body: data });
       if (!res.ok || (await res.text()).trim() !== 'ok') throw new Error('Unexpected reply from sheet');
+      const name = data.get('Parent name');
       form.reset();
-      button.classList.replace('sending', 'sent');
-      button.innerHTML = '<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>We’ll call you back soon</span>';
-      const message = note('good', 'Thank you! We have received your request. Our admissions team will contact you.');
-      setTimeout(() => {
-        message.remove();
-        button.classList.remove('sent');
-        button.innerHTML = original;
-        button.disabled = false;
-      }, 6000);
+      labels.forEach(l => { l.classList.remove('invalid'); l.querySelector('.field-error')?.remove(); });
+      showThanks(form, name);
     } catch (error) {
       console.error(error);
+      note('bad', 'Sorry, your request could not be sent. Please try again or call 079-71012345.');
+    } finally {
       button.classList.remove('sending');
       button.innerHTML = original;
       button.disabled = false;
-      note('bad', 'Sorry, your request could not be sent. Please try again or call 079-71012345.');
     }
   }, true);
 })();
