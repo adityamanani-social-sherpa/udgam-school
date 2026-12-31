@@ -338,7 +338,16 @@ form.done>*:not(.thanks):not(.corner){display:none!important}
 /* browser-saved data must not repaint the fields */
 .ycard input:-webkit-autofill,.ycard input:-webkit-autofill:hover,.ycard input:-webkit-autofill:focus{-webkit-text-fill-color:var(--ink);box-shadow:0 0 0 40px #fff inset;transition:background-color 9999s}
 .lform input:-webkit-autofill,.lform input:-webkit-autofill:hover,.lform input:-webkit-autofill:focus{-webkit-text-fill-color:var(--cream);box-shadow:0 0 0 40px var(--blue) inset;transition:background-color 9999s}
-input[readonly]{cursor:text}
+
+/* +91 mobile field */
+.tel{display:flex;align-items:stretch;width:100%}
+.ycard .tel{margin-top:6px}
+.ycard .tel .cc{display:grid;place-items:center;padding:0 10px;background:#FFF8E1;border:1px solid rgba(6,17,51,.12);border-right:0;border-radius:8px 0 0 8px;font-size:15px;font-weight:500;color:var(--ink)}
+.ycard .tel input{margin-top:0!important;border-radius:0 8px 8px 0!important;min-width:0}
+.lform .tel .cc{display:grid;place-items:center;padding:0 10px;border-top:1px solid rgba(245,235,221,.4);background:rgba(245,235,221,.08);color:var(--cream);font-size:16px}
+.lform .tel input{min-width:0}
+label.invalid .tel .cc{border-color:#D92D20}
+.lform label.invalid .tel .cc{border-top-color:#FF9B8F}
 /* ===== responsive ===== */
 @media(max-width:1280px){.nav nav{gap:8px}.nav nav a{font-size:15px}}
 @media(max-width:1180px){
@@ -445,13 +454,13 @@ input[readonly]{cursor:text}
       <p class="lead">Udgam School for Children, Thaltej, Ahmedabad. A CBSE school for [Nursery to Grade 12], with the IB Career-related Programme in Grades 11–12.</p>
       <div class="btns"><a class="btn primary" href="#enquire"><span>Apply now</span><i data-lucide="arrow-up-right" class=""></i></a><a class="btn wa" href="#enquire"><svg class="waic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.17-1.5A9.93 9.93 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.07.89.9-2.99-.2-.31a8.19 8.19 0 1 1 6.85 3.74Zm4.5-6.13c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.16.25-.63.8-.78.96-.14.17-.29.19-.53.07a6.7 6.7 0 0 1-3.32-2.9c-.25-.43.25-.4.71-1.33.08-.16.04-.3-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.74 2.74 0 0 0-.86 2.04 4.77 4.77 0 0 0 1 2.53 10.9 10.9 0 0 0 4.18 3.7c1.55.67 2.16.73 2.94.61.47-.07 1.46-.6 1.67-1.17.2-.58.2-1.07.14-1.17-.06-.1-.22-.17-.47-.29Z"/></svg><span>Enquire on WhatsApp</span></a></div>
     </div>
-    <form class="card ycard">
+    <form class="card ycard" autocomplete="on">
       <i class="corner"></i>
       <h2>Talk to our admissions team</h2>
-      <label>Parent name<input type="text" placeholder="Enter parent name" required></label>
-      <label>Mobile number<input type="tel" placeholder="Enter mobile number" required></label>
+      <label>Parent name<input type="text" name="name" autocomplete="name" placeholder="Enter parent name" required></label>
+      <label>Mobile number<span class="tel"><span class="cc" aria-hidden="true">+91</span><input type="tel" name="mobile" autocomplete="tel-national" inputmode="numeric" placeholder="10-digit number" aria-label="Mobile number, 10 digits after +91" required></span></label>
       <label>Child’s next grade<select required><option value="">Select grade</option><option>Nursery</option><option>KG</option><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option></select></label>
-      <label class="msg">Message (optional)<textarea placeholder="Write your message" rows="3"></textarea></label>
+      <label class="msg">Message (optional)<textarea name="message" autocomplete="off" placeholder="Write your message" rows="3"></textarea></label>
       <label class="chk"><input type="checkbox" required> I agree to be contacted by Udgam School about admissions.</label>
       <button class="btn primary full">Request a call back <i data-lucide="arrow-up-right" class=""></i></button>
       <p class="ok"><a href="#enquire">Enquire on WhatsApp</a><a href="#footer">Privacy Policy</a></p>
@@ -549,15 +558,15 @@ input[readonly]{cursor:text}
       </div>
       <div class="btns"><a class="btn wa" href="#enquire"><svg class="waic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.17-1.5A9.93 9.93 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.07.89.9-2.99-.2-.31a8.19 8.19 0 1 1 6.85 3.74Zm4.5-6.13c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.16.25-.63.8-.78.96-.14.17-.29.19-.53.07a6.7 6.7 0 0 1-3.32-2.9c-.25-.43.25-.4.71-1.33.08-.16.04-.3-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.74 2.74 0 0 0-.86 2.04 4.77 4.77 0 0 0 1 2.53 10.9 10.9 0 0 0 4.18 3.7c1.55.67 2.16.73 2.94.61.47-.07 1.46-.6 1.67-1.17.2-.58.2-1.07.14-1.17-.06-.1-.22-.17-.47-.29Z"/></svg><span>Enquire on WhatsApp</span></a><a class="btn glass" href="tel:07971012345"><span>Call us</span><i data-lucide="arrow-up-right" class=""></i></a><a class="btn glass" href="#enquire"><span>Book a campus visit</span><i data-lucide="arrow-up-right" class=""></i></a></div>
     </div>
-    <form class="card lform">
+    <form class="card lform" autocomplete="on">
       <h2>Request a call back</h2>
-      <label>Parent name<input type="text" placeholder="Enter parent name" required></label>
-      <label>Mobile number (OTP verified)<input type="tel" placeholder="Enter mobile number" required></label>
-      <label>Email (optional)<input type="email" placeholder="Enter email"></label>
-      <label>Child’s name<input type="text" placeholder="Enter child’s name" required></label>
+      <label>Parent name<input type="text" name="name" autocomplete="name" placeholder="Enter parent name" required></label>
+      <label>Mobile number (OTP verified)<span class="tel"><span class="cc" aria-hidden="true">+91</span><input type="tel" name="mobile" autocomplete="tel-national" inputmode="numeric" placeholder="10-digit number" aria-label="Mobile number, 10 digits after +91" required></span></label>
+      <label>Email (optional)<input type="email" name="email" autocomplete="email" placeholder="Enter email"></label>
+      <label>Child’s name<input type="text" name="child_name" autocomplete="off" placeholder="Enter child’s name" required></label>
       <label>Next grade<select required><option value="">Select grade</option><option>Nursery</option><option>KG</option><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option></select></label>
       <label>Preferred shift [if applicable]<select required><option value="">Select shift</option><option>Morning</option><option>Afternoon</option></select></label>
-      <label>Comments<textarea placeholder="Your message"></textarea></label>
+      <label>Comments<textarea name="comments" autocomplete="off" placeholder="Your message"></textarea></label>
       <label>How did you hear about us<select required><option value="">Select an option</option><option>Friend or family</option><option>Google</option><option>Social media</option><option>Other</option></select></label>
       <label class="chk"><input type="checkbox" required> I agree to be contacted by Udgam School about admissions.</label>
       <button class="btn primary full">Request a call back <i data-lucide="arrow-up-right" class=""></i></button>
@@ -606,37 +615,27 @@ document.querySelectorAll('.acc details').forEach(d=>d.addEventListener('toggle'
     return k ? k[1] : (fieldOf(label)?.type === 'checkbox' ? 'Consent' : '');
   };
 
-  // ---------- setup: our own validation, no Chrome autofill pop-up ----------
+  // ---------- setup: our own validation (Chrome autofill stays on) ----------
   let uid = 0;
+  // digits only, 10 max; an autofilled/pasted +91 or leading 0 is removed
+  const tenDigits = raw => {
+    let d = (raw || '').replace(/\D/g, '');
+    if (d.length === 12 && d.startsWith('91')) d = d.slice(2);
+    else if (d.length === 11 && d.startsWith('0')) d = d.slice(1);
+    return d.slice(0, 10);
+  };
   forms.forEach(form => {
     form.noValidate = true;
-    form.setAttribute('autocomplete', 'off');
     form.querySelectorAll('label').forEach(label => {
       const f = fieldOf(label);
       if (!f) return;
       label.dataset.key = keyOf(label);
-      if (f.type !== 'checkbox') {
-        // Chrome ignores autocomplete="off" on contact fields, so give each field an
-        // unknown autocomplete token and a neutral name, and keep it read-only until focused.
-        f.setAttribute('autocomplete', 'udgam-' + (++uid));
-        f.setAttribute('name', 'f' + uid + '-' + Math.random().toString(36).slice(2, 7));
-        f.setAttribute('aria-autocomplete', 'none');
-        // desktop Chrome decides on its suggestion box when a field is focused: keep the field
-        // read-only for that moment only (not on touch screens, where it can delay the keyboard)
-        if (f.tagName !== 'SELECT' && matchMedia('(hover:hover) and (pointer:fine)').matches) {
-          f.readOnly = true;
-          f.addEventListener('focus', () => setTimeout(() => { f.readOnly = false; }, 0), { once: true });
-        }
-      }
       if (label.dataset.key === 'Mobile number') {
-        f.setAttribute('inputmode', 'numeric');
-        f.setAttribute('maxlength', '10');
-        f.addEventListener('input', () => {
-          const digits = f.value.replace(/\D/g, '').slice(0, 10);
-          if (f.value !== digits) f.value = digits;
-        });
+        const tidy = () => { const d = tenDigits(f.value); if (f.value !== d) f.value = d; };
+        f.addEventListener('input', tidy);
+        f.addEventListener('change', tidy);
+        f.addEventListener('blur', tidy);
       }
-      if (label.dataset.key === 'Email') f.setAttribute('inputmode', 'email');
       const live = () => { if (label.classList.contains('invalid')) check(label); };
       f.addEventListener('input', live);
       f.addEventListener('change', () => check(label, f.type === 'checkbox' || f.tagName === 'SELECT'));
@@ -652,7 +651,7 @@ document.querySelectorAll('.acc details').forEach(d=>d.addEventListener('toggle'
     if (f.type === 'checkbox') return f.checked ? '' : 'Please tick this box so we can contact you.';
     if (key === 'Mobile number') {
       if (!v) return 'Please enter your mobile number.';
-      if (!/^\d{10}$/.test(v)) return 'Mobile number must be exactly 10 digits.';
+      if (!/^\d{10}$/.test(v)) return 'Please enter the 10-digit mobile number after +91.';
       if (!/^[6-9]/.test(v)) return 'Please enter a valid mobile number (it should start with 6, 7, 8 or 9).';
       return '';
     }
@@ -733,7 +732,7 @@ document.querySelectorAll('.acc details').forEach(d=>d.addEventListener('toggle'
       if (!key) return;
       if (f.type === 'checkbox') return data.set('Consent', f.checked ? 'Yes' : 'No');
       let value = f.value.trim();
-      if (key === 'Mobile number') value = "'" + value;   // keep as text in the sheet
+      if (key === 'Mobile number') value = '+91 ' + tenDigits(value);   // stored as text in the sheet
       data.set(key, value);
     });
 
