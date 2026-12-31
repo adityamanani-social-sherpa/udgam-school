@@ -559,7 +559,7 @@ document.querySelectorAll('.acc details').forEach(d=>d.addEventListener('toggle'
 </script>
 <script>(() => {
   // Google Sheet connection: paste the new Apps Script web app URL (ends in /exec) between the quotes.
-  const SHEET_URL = '';
+  const SHEET_URL = 'https://script.google.com/macros/s/AKfycbxe-5pWDtS5sEFHsP7UENQhnUpKYfzZ6UVsbgFOmdHJ2rLZJo5i6UOfg4qvNwE6N_Ca/exec';
   // label words -> column names in the sheet (each form goes to its own tab, chosen by "Form")
   const KEYS = [['parent','Parent name'],['mobile','Mobile number'],['email','Email'],['child’s name','Child name'],['grade','Grade'],['shift','Shift'],['message','Message'],['comments','Comments'],['hear','Heard from']];
 
@@ -578,7 +578,11 @@ document.querySelectorAll('.acc details').forEach(d=>d.addEventListener('toggle'
       if (field.type === 'checkbox') return data.set('Consent', field.checked ? 'Yes' : 'No');
       const text = label.firstChild.textContent.toLowerCase();
       const match = KEYS.find(k => text.includes(k[0]));
-      if (match) data.set(match[1], field.value.trim());
+      if (!match) return;
+      let value = field.value.trim();
+      // keep phone numbers as text in the sheet (stops a leading 0 being dropped)
+      if (match[1] === 'Mobile number' && /^\d/.test(value)) value = "'" + value;
+      data.set(match[1], value);
     });
 
     const original = button.innerHTML;
