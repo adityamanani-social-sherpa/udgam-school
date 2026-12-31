@@ -557,12 +557,12 @@ addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 const onScroll=()=>h.classList.toggle('stuck',scrollY>40);addEventListener('scroll',onScroll,{passive:true});onScroll();
 document.querySelectorAll('.acc details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('.acc details').forEach(o=>{if(o!==d)o.open=false})}));
 </script>
-<script>
-(() => {
-  const SHEET_URL = 'https://script.google.com/macros/s/AKfycbyytjr7EjicZNrkZ26NRqJHhuthvEAX0VJlb8soSOph8OUeArzpxV0Z6bUXZ2HxC-SI/exec';
-  const KEYS = [['parent','Parent name'],['mobile','Mobile number'],['email','Email'],['child’s name','Child name'],['grade','Grade'],['shift','Shift'],['comments','Comments'],['message','Comments'],['hear','Heard from']];
+<script>(() => {
+  // Google Sheet connection: paste the new Apps Script web app URL (ends in /exec) between the quotes.
+  const SHEET_URL = '';
+  // label words -> column names in the sheet (each form goes to its own tab, chosen by "Form")
+  const KEYS = [['parent','Parent name'],['mobile','Mobile number'],['email','Email'],['child’s name','Child name'],['grade','Grade'],['shift','Shift'],['message','Message'],['comments','Comments'],['hear','Heard from']];
 
-  // Runs before any older form code and stops it
   window.addEventListener('submit', async e => {
     e.preventDefault();
     e.stopImmediatePropagation();
@@ -591,6 +591,11 @@ document.querySelectorAll('.acc details').forEach(d=>d.addEventListener('toggle'
       button.after(p);
       return p;
     };
+
+    if (!SHEET_URL) {
+      note('bad', 'Online enquiries are being set up. Please call 079-71012345 or message us on WhatsApp.');
+      return;
+    }
 
     button.disabled = true;
     button.classList.add('sending');
