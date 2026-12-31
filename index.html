@@ -101,6 +101,11 @@ main>section:first-child+.pad{padding-top:clamp(18px,2.6vh,28px)}
 .hero .card .ok{display:flex;justify-content:space-between;margin-top:12px;font-size:13px;color:var(--ink2)}
 .hero .card .ok a:hover{text-decoration:underline}
 
+
+/* hero message field */
+.ycard textarea{display:block;width:100%;height:clamp(54px,8vh,76px);margin-top:6px;padding:10px 12px;background:#fff;border:1px solid rgba(6,17,51,.12);border-radius:8px;font-size:15px;color:var(--ink);resize:none;line-height:1.4}
+.ycard textarea:focus{outline:2px solid var(--blue);outline-offset:0}
+.ycard textarea::placeholder,.ycard input::placeholder{color:#7a7f8c}
 /* ----- stats / awards ----- */
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .stat{display:flex;align-items:center;justify-content:space-between;gap:20px;border:1px solid var(--line);border-radius:16px;padding:24px;min-height:130px}
@@ -272,7 +277,7 @@ main>section:first-child+.pad{padding-top:clamp(18px,2.6vh,28px)}
 .ftab{position:absolute;top:-33px;left:var(--pad);background:#fff;border-radius:5px;width:259px;height:81px;display:grid;place-items:center}
 .flogo img{width:236px}
 .motto{position:absolute;top:calc(100% + 10px);left:0;right:0;font-size:13px;color:var(--ink2);text-align:center}
-.fcols{display:grid;grid-template-columns:repeat(3,minmax(116px,max-content)) 1fr;column-gap:64px;row-gap:32px;padding-top:128px}
+.fcols{display:grid;grid-template-columns:repeat(2,minmax(140px,max-content)) 1fr;column-gap:80px;row-gap:32px;padding-top:128px}
 .fcols h4{font:500 14px/1.4 var(--sans);margin-bottom:9px;color:var(--ink)}
 .fcols p{font:400 14px/1.4 var(--sans);color:var(--ink2);padding:4px 0}
 .fcols p a:hover{color:var(--blue);text-decoration:underline}
@@ -311,7 +316,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   .faq{grid-template-columns:1fr}
   .feegrid{grid-template-columns:1fr}
   .cta .in{grid-template-columns:1fr}
-  .fcols{grid-template-columns:repeat(3,1fr)}.visit{grid-column:1/-1;justify-self:start}
+  .fcols{grid-template-columns:repeat(2,1fr) 1.4fr}
 }
 @media(max-width:1023px){
   .hero{height:auto;min-height:0;background:var(--ink)}
@@ -331,11 +336,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 /* desktop: compact hero form (name + mobile side by side) so the 80%-height banner always fits under the navbar */
 @media(min-width:1024px){
   .hero .card{display:grid;grid-template-columns:1fr 1fr;column-gap:14px;width:520px;align-content:start}
-  .hero .card>h2,.hero .card>.chk,.hero .card>.full,.hero .card>.ok,.hero .card>label:nth-of-type(3){grid-column:1/-1}
+  .hero .card>h2,.hero .card>.chk,.hero .card>.full,.hero .card>.ok,.hero .card>label:nth-of-type(3),.hero .card>.msg{grid-column:1/-1}
   .hero .card h2{max-width:none;font-size:clamp(22px,3.2vh,28px)}
   .hero .card .corner{width:56px;height:56px}
 }
 @media(min-width:1024px) and (max-width:1180px){.hero .card{width:440px}}
+@media(min-width:1024px) and (max-height:660px){.hero .card{padding:18px 22px}.hero .card textarea{height:44px}.hero .card label{margin-bottom:8px}.hero .card h2{margin-bottom:10px}.hero .card .ok{margin-top:8px}}
 @media(max-width:760px){
   html{scroll-padding-top:90px}
   .nav{top:12px;gap:8px}.nav .circ{display:none}.nav .logo{width:150px;height:52px}.nav .logo img{width:132px}
@@ -370,7 +376,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   .cpill .tx{font-size:14px}
   .fphoto{height:240px}.sq{width:44px;height:44px}.s2{right:44px;bottom:44px}.s3{bottom:88px}.s4{right:88px}
   .ftab{width:220px}.flogo img{width:184px}
-  .fcols{grid-template-columns:1fr 1fr;padding-top:100px}
+  .fcols{grid-template-columns:1fr 1fr;padding-top:100px}.visit{grid-column:1/-1;justify-self:start;width:100%}
   .legal{flex-direction:column;align-items:flex-start}.soc{margin-left:0}
 }
 @media(max-width:380px){.tcard th,.tcard td{padding:10px 7px}.tcard td{font-size:12.5px}.tcard td:first-child{white-space:normal}}
@@ -403,6 +409,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
       <label>Parent name<input type="text" placeholder="Enter parent name" required></label>
       <label>Mobile number<input type="tel" placeholder="Enter mobile number" required></label>
       <label>Child’s next grade<select required><option value="">Select grade</option><option>Nursery</option><option>KG</option><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option></select></label>
+      <label class="msg">Message (optional)<textarea placeholder="Write your message" rows="2"></textarea></label>
       <label class="chk"><input type="checkbox" required> I agree to be contacted by Udgam School about admissions.</label>
       <button class="btn primary full">Request a call back <i data-lucide="arrow-up-right" class=""></i></button>
       <p class="ok"><a href="#enquire">Enquire on WhatsApp</a><a href="#footer">Privacy Policy</a></p>
@@ -521,7 +528,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   <div class="wrap fin">
     <div class="ftab"><a href="#top" class="flogo"><img src="/images/logo.91904165.webp" width="480" height="115" loading="lazy" decoding="async" alt="Udgam School for Children"></a><p class="motto">Hardwork · Honesty · Humility</p></div>
     <div class="fcols">
-      <div><h4>Quick links</h4><p><a href="#why">About</a></p><p><a href="#enquire">Admissions</a></p><p><a href="#learn">Academics</a></p><p><a href="#campus">Campus Life</a></p><p><a href="#fees">Fees</a></p><p><a href="https://www.udgamschool.com/cbse-mandatory-disclosure/#frc-order" target="_blank" rel="noopener">FRC Order</a></p><p><a href="https://www.udgamschool.com/alumni-network/" target="_blank" rel="noopener">Alumni</a></p><p><span>Staff</span></p><p><a href="https://www.udgamschool.com/blog/" target="_blank" rel="noopener">Blogs</a></p><p><a href="#enquire">Contact</a></p></div><div><h4>Facilities</h4><p><a href="https://www.udgamschool.com/science-lab/" target="_blank" rel="noopener">Science Lab</a></p><p><a href="https://www.udgamschool.com/maths-lab/" target="_blank" rel="noopener">Maths Lab</a></p><p><a href="https://www.udgamschool.com/library-for-children/" target="_blank" rel="noopener">Library</a></p><p><a href="https://www.udgamschool.com/homeopathy-clinic/" target="_blank" rel="noopener">Homeopathy Clinic</a></p></div><div><h4>Activities</h4><p><a href="https://www.udgamschool.com/yoga-exercise-classes/" target="_blank" rel="noopener">Yoga</a></p><p><a href="https://www.udgamschool.com/work-experience/" target="_blank" rel="noopener">Work Experience</a></p><p><a href="https://www.udgamschool.com/value-education/" target="_blank" rel="noopener">Value Education</a></p><p><a href="https://www.udgamschool.com/music-classes/" target="_blank" rel="noopener">Music</a></p><p><a href="https://www.udgamschool.com/drawing-classes/" target="_blank" rel="noopener">Drawing</a></p></div>
+      <div><h4>Facilities</h4><p><a href="https://www.udgamschool.com/science-lab/" target="_blank" rel="noopener">Science Lab</a></p><p><a href="https://www.udgamschool.com/maths-lab/" target="_blank" rel="noopener">Maths Lab</a></p><p><a href="https://www.udgamschool.com/library-for-children/" target="_blank" rel="noopener">Library</a></p><p><a href="https://www.udgamschool.com/homeopathy-clinic/" target="_blank" rel="noopener">Homeopathy Clinic</a></p></div><div><h4>Activities</h4><p><a href="https://www.udgamschool.com/yoga-exercise-classes/" target="_blank" rel="noopener">Yoga</a></p><p><a href="https://www.udgamschool.com/work-experience/" target="_blank" rel="noopener">Work Experience</a></p><p><a href="https://www.udgamschool.com/value-education/" target="_blank" rel="noopener">Value Education</a></p><p><a href="https://www.udgamschool.com/music-classes/" target="_blank" rel="noopener">Music</a></p><p><a href="https://www.udgamschool.com/drawing-classes/" target="_blank" rel="noopener">Drawing</a></p></div>
       <div class="visit"><h4>Visit our school</h4><div class="cpill"><span class="ic"><i data-lucide="map-pin" class=""></i></span><span class="tx"><a href="https://www.google.com/maps/search/?api=1&query=Udgam+School+for+Children%2C+Thaltej%2C+Ahmedabad" target="_blank" rel="noopener">Opp. Sardar Patel Institute, Thaltej, Ahmedabad 380054, Gujarat</a></span></div>
         <h4 class="uv">Part of the UdgamVerse</h4></div>
     </div>
@@ -546,7 +553,7 @@ document.querySelectorAll('.acc details').forEach(d=>d.addEventListener('toggle'
 <script>
 (() => {
   const SHEET_URL = 'https://script.google.com/macros/s/AKfycbyytjr7EjicZNrkZ26NRqJHhuthvEAX0VJlb8soSOph8OUeArzpxV0Z6bUXZ2HxC-SI/exec';
-  const KEYS = [['parent','Parent name'],['mobile','Mobile number'],['email','Email'],['child’s name','Child name'],['grade','Grade'],['shift','Shift'],['comments','Comments'],['hear','Heard from']];
+  const KEYS = [['parent','Parent name'],['mobile','Mobile number'],['email','Email'],['child’s name','Child name'],['grade','Grade'],['shift','Shift'],['comments','Comments'],['message','Comments'],['hear','Heard from']];
 
   // Runs before any older form code and stops it
   window.addEventListener('submit', async e => {
